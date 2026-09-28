@@ -384,13 +384,3 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 **Critério de conclusão:**
 
 * O pacote de entrega está pronto.
-
----
-
-# 6. Ordem recomendada de execução
-
-A sequência recomendada é:
-
-**M1-01 → M1-02 → M1-03 → M1-04 → M1-05 → M1-06 → M1-07 → M1-08 → M1-09 → M1-10 → M1-11 → M1-12 → M1-13 → M1-14 → M1-15 → M1-16 → M1-17**
-
-Essa ordem evita começar a escrever o relatório antes de produzir as evidências experimentais.
