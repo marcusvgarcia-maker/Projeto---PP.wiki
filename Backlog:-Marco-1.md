@@ -6,312 +6,45 @@
 **Problema:** Agrupamento por k-médias (k-means)
 **Algoritmo:** K-means — algoritmo de Lloyd
 **Marco:** Marco 1
-**Objetivo:** Compreender matematicamente o problema escolhido, analisar o algoritmo sequencial, preparar a futura paralelização com OpenMP e MPI e produzir os materiais exigidos para o projeto.
+**Objetivo:** Compreender o problema matemático e o algoritmo escolhido, analisar a implementação sequencial e preparar a futura paralelização utilizando OpenMP e MPI.
 
 ---
 
 ## 2. Objetivo do backlog
 
-Organizar todas as tarefas necessárias para o desenvolvimento do projeto, começando pela compreensão matemática do k-means e avançando posteriormente para a análise do algoritmo sequencial, experimentação e planejamento da paralelização.
+Organizar todas as tarefas necessárias para concluir o Marco 1, desde a compreensão do problema matemático e do código sequencial fornecido pelo professor até a elaboração do plano de paralelização.
 
-A orientação mais recente do professor estabelece que, antes da implementação e da paralelização, o grupo deve dominar a **matemática do método escolhido**.
+O trabalho deve começar pela **compreensão matemática do método**, antes da implementação e da paralelização. O grupo deve compreender:
 
-O grupo deverá ser capaz de:
+* para que o k-means serve;
+* onde e quando o método pode ser utilizado;
+* a matemática envolvida no método;
+* quais operações matemáticas são independentes;
+* quais operações matemáticas são dependentes;
+* como o método funciona passo a passo;
+* como resolver um exemplo pequeno manualmente;
+* como a matemática se relaciona com a implementação e, posteriormente, com a paralelização.
 
-* explicar a matemática completa do k-means;
-* explicar para que o método serve e em quais situações pode ser utilizado;
-* identificar matematicamente o que é independente e o que é dependente;
-* explicar a matemática do método escolhido individualmente;
-* apresentar as contas passo a passo;
-* resolver um exemplo pequeno, com números, manualmente.
+O Marco 1 também deve contemplar:
 
-A apresentação dessa etapa **não deve conter**:
+* identificação do trio e do problema;
+* análise do algoritmo sequencial;
+* complexidade assintótica;
+* perfilamento e identificação dos hotspots;
+* baseline com pelo menos três tamanhos de entrada;
+* metodologia de medição;
+* estimativa da fração paralelizável;
+* speedup máximo previsto pela Lei de Amdahl;
+* plano de paralelização em OpenMP;
+* plano de paralelização em MPI.
 
-* código;
-* parâmetros ou variáveis de implementação;
-* tipos de dados;
-* gráficos de desempenho;
-* métricas computacionais;
-* estatísticas de execução.
-
-A ideia é compreender o problema antes de implementá-lo e, somente depois, estudar sua paralelização.
+**Observação sobre a apresentação da matemática:** nessa apresentação, o foco deve ser exclusivamente o entendimento do método. Não devem ser apresentados código, parâmetros de implementação, variáveis ou tipos de dados, gráficos de desempenho, métricas computacionais ou estatísticas de execução.
 
 ---
 
 # 3. Backlog de tarefas
 
-# FASE 0 — MATEMÁTICA DO K-MEANS
-
-## A. Compreensão matemática do problema
-
-### M0-01 — Identificar o problema que o k-means resolve
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Compreender qual é o objetivo do agrupamento por k-médias.
-* Explicar, em termos matemáticos, o que significa agrupar pontos.
-* Entender o papel dos grupos/clusters.
-* Entender o papel dos centroides.
-* Identificar o que o método procura minimizar ou otimizar.
-
-**Critério de conclusão:**
-
-* Cada integrante consegue explicar, sem utilizar código, qual problema matemático o k-means procura resolver.
-
----
-
-### M0-02 — Estudar a representação matemática dos pontos
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Entender como um ponto é representado matematicamente.
-* Identificar as coordenadas de um ponto.
-* Entender a relação entre pontos, dimensão e espaço.
-* Trabalhar inicialmente com exemplos pequenos e fáceis de visualizar.
-
-**Critério de conclusão:**
-
-* Cada integrante consegue representar e explicar matematicamente os pontos utilizados em um exemplo.
-
----
-
-### M0-03 — Estudar a distância utilizada pelo método
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Estudar a fórmula da distância utilizada no k-means.
-* Entender o significado matemático de cada termo.
-* Entender geometricamente a distância.
-* Conseguir realizar manualmente o cálculo da distância entre um ponto e um centróide.
-* Entender por que a distância utilizada permite comparar a proximidade entre pontos e centroides.
-
-**Critério de conclusão:**
-
-* Cada integrante consegue calcular e explicar uma distância manualmente, passo a passo.
-
----
-
-### M0-04 — Estudar a etapa de atribuição
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Entender matematicamente como um ponto é associado a um cluster.
-* Comparar a distância de um ponto aos diferentes centroides.
-* Entender a escolha do centróide mais próximo.
-* Representar matematicamente essa operação.
-* Identificar quais cálculos podem ser realizados independentemente nessa etapa.
-
-**Critério de conclusão:**
-
-* Cada integrante consegue explicar e realizar manualmente a atribuição de um conjunto pequeno de pontos aos clusters.
-
----
-
-### M0-05 — Estudar o cálculo dos centroides
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Entender matematicamente o que é o centróide de um cluster.
-* Estudar como calcular o centróide a partir dos pontos pertencentes ao grupo.
-* Calcular manualmente as coordenadas de novos centroides.
-* Entender a relação entre média dos pontos e posição do centróide.
-* Identificar operações que podem ser feitas independentemente durante esse cálculo.
-
-**Critério de conclusão:**
-
-* Cada integrante consegue recalcular manualmente os centroides de um exemplo pequeno.
-
----
-
-### M0-06 — Estudar a função objetivo do k-means
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Identificar a função objetivo do método.
-* Entender o significado matemático da função.
-* Entender a relação entre distância dos pontos e função objetivo.
-* Compreender o que significa diminuir o valor da função objetivo.
-* Relacionar a função objetivo com as etapas de atribuição e recálculo dos centroides.
-
-**Critério de conclusão:**
-
-* Cada integrante consegue explicar, em linguagem própria, o que a função objetivo representa e qual é sua finalidade.
-
----
-
-### M0-07 — Estudar o processo iterativo
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Entender por que o k-means é executado em etapas repetidas.
-* Compreender a sequência:
-
-  * atribuição;
-  * recálculo dos centroides;
-  * nova atribuição;
-  * novo recálculo.
-* Entender o que muda de uma iteração para outra.
-* Estudar a ideia de convergência.
-* Entender possíveis condições para interromper o processo.
-
-**Critério de conclusão:**
-
-* Cada integrante consegue explicar por que o método precisa repetir suas etapas e o que significa convergir.
-
----
-
-## B. Independência e dependência matemática
-
-### M0-08 — Identificar operações independentes
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Analisar quais cálculos podem ser realizados sem depender dos resultados de outros pontos.
-* Analisar a independência dos cálculos de distância.
-* Analisar a independência das atribuições dos pontos dentro de uma etapa.
-* Analisar quais contribuições individuais podem ser calculadas separadamente.
-
-**Critério de conclusão:**
-
-* O grupo consegue apontar, matematicamente, quais operações da etapa de atribuição são independentes.
-
----
-
-### M0-09 — Identificar operações dependentes
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Identificar dependências entre atribuição e recálculo.
-* Identificar a dependência dos novos centroides em relação às atribuições.
-* Identificar a dependência entre uma iteração e a seguinte.
-* Entender por que determinadas etapas precisam ocorrer antes de outras.
-* Relacionar essas dependências com a futura paralelização, sem ainda implementar nada.
-
-**Critério de conclusão:**
-
-* O grupo consegue explicar claramente quais operações dependem de resultados anteriores e por quê.
-
----
-
-## C. Exemplo matemático manual
-
-### M0-10 — Escolher um exemplo pequeno
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Escolher poucos pontos.
-* Escolher poucos clusters.
-* Utilizar números simples o suficiente para realizar as contas manualmente.
-* Definir centroides iniciais.
-* Garantir que o exemplo permita demonstrar as etapas do método.
-
-**Critério de conclusão:**
-
-* Existe um exemplo pequeno definido para ser utilizado na apresentação.
-
----
-
-### M0-11 — Resolver o exemplo manualmente
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Calcular as distâncias.
-* Determinar as atribuições.
-* Recalcular os centroides.
-* Repetir as etapas quando necessário.
-* Registrar todas as contas passo a passo.
-* Identificar durante o exemplo quais operações são independentes e quais são dependentes.
-
-**Critério de conclusão:**
-
-* O grupo consegue resolver o exemplo completo à mão e explicar cada cálculo.
-
----
-
-## D. Preparação da apresentação matemática
-
-### M0-12 — Preparar a explicação matemática para todos os integrantes
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Garantir que todos os integrantes estudem a matemática completa do k-means.
-* Distribuir possíveis partes da apresentação apenas como organização, e não como divisão exclusiva de conhecimento.
-* Fazer com que cada integrante consiga explicar:
-
-  * objetivo do método;
-  * distância;
-  * atribuição;
-  * cálculo do centróide;
-  * função objetivo;
-  * processo iterativo;
-  * independência;
-  * dependência;
-  * exemplo manual.
-
-**Critério de conclusão:**
-
-* Qualquer integrante consegue explicar a matemática completa do método.
-
----
-
-### M0-13 — Montar a apresentação da matemática
-
-**Prioridade:** P0
-
-**Tarefas:**
-
-* Escolher entre lousa ou PowerPoint.
-* Organizar as fórmulas em ordem lógica.
-* Preparar as contas passo a passo.
-* Preparar o exemplo numérico.
-* Preparar a explicação de independência e dependência.
-* Verificar se todos os conceitos matemáticos apresentados podem ser compreendidos sem código.
-
-**Não incluir:**
-
-* código;
-* parâmetros de implementação;
-* variáveis de programação;
-* tipos de dados;
-* gráficos de desempenho;
-* speedup;
-* eficiência;
-* métricas computacionais;
-* estatísticas de execução.
-
-**Critério de conclusão:**
-
-* A apresentação consegue explicar o método matematicamente, incluindo um exemplo pequeno resolvido manualmente.
-
----
-
-# FASE 1 — IDENTIFICAÇÃO E ANÁLISE DO PROJETO
-
-## A. Identificação do grupo e do problema
+## A. Identificação e compreensão do problema
 
 ### M1-01 — Identificar o grupo e o problema
 
@@ -322,32 +55,54 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 * Registrar os três integrantes do grupo.
 * Registrar que o problema escolhido é o k-means.
 * Confirmar qual código sequencial fornecido pelo professor será utilizado.
+* Identificar qual é o objetivo matemático do problema escolhido.
 
 **Critério de conclusão:**
 
 * Integrantes e problema definidos e registrados.
+* O grupo consegue explicar, em termos gerais, qual problema o k-means procura resolver.
 
 ---
 
-### M1-02 — Estudar o código sequencial
+### M1-02 — Estudar o problema matemático e o código sequencial
 
 **Prioridade:** P0
 
 **Tarefas:**
 
+**Parte matemática:**
+
+* Estudar para que serve o k-means.
+* Estudar em quais situações o método pode ser utilizado.
+* Entender matematicamente o que são os pontos e os clusters.
+* Entender o conceito de centróide.
+* Estudar a medida de distância utilizada pelo método.
+* Entender matematicamente como um ponto é associado a um cluster.
+* Entender matematicamente como um centróide é recalculado.
+* Estudar a função matemática utilizada pelo método para avaliar o agrupamento.
+* Entender por que as etapas do método são repetidas.
+* Estudar o significado de convergência no contexto do método.
+
+**Parte da implementação:**
+
 * Ler o código completo.
-* Identificar como a implementação corresponde às etapas matemáticas estudadas.
-* Identificar as entradas e o fluxo geral do programa.
-* Entender como o resultado de referência é produzido.
-* Relacionar a implementação com a matemática já estudada.
+* Identificar as entradas `N`, `K` e `IT`.
+* Identificar como os pontos são gerados.
+* Identificar como os centroides iniciais são definidos.
+* Entender a estrutura geral do algoritmo.
+* Entender como o resultado final é calculado.
+* Entender a finalidade do `checksum`.
 
 **Critério de conclusão:**
 
-* Cada integrante consegue relacionar o código sequencial às etapas matemáticas do k-means.
+* Cada integrante consegue explicar a matemática básica do k-means.
+* Cada integrante consegue explicar para que o método serve e em que situações pode ser utilizado.
+* Cada integrante consegue explicar o funcionamento geral do programa sem depender do código linha por linha.
+* O grupo consegue relacionar as etapas matemáticas do método com as etapas implementadas no programa.
 
 ---
 
-### M1-03 — Identificar as etapas do algoritmo na implementação
+### M1-03 — Identificar as etapas, independências e dependências do algoritmo
 
 **Prioridade:** P0
 
@@ -356,16 +111,22 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 * Identificar a fase de atribuição dos pontos aos clusters.
 * Identificar a fase de recálculo dos centroides.
 * Identificar o conjunto de operações repetidas em cada iteração.
-* Identificar os pontos de dependência entre as fases.
-* Relacionar as dependências observadas no código com as dependências matemáticas estudadas na Fase 0.
+* Representar o fluxo do algoritmo de forma resumida.
+* Identificar quais operações matemáticas podem ser realizadas independentemente.
+* Identificar quais operações matemáticas dependem de resultados anteriores.
+* Identificar as dependências entre a atribuição dos pontos e o recálculo dos centroides.
+* Identificar a dependência entre os centroides recalculados e a próxima iteração.
+* Relacionar essas independências e dependências matemáticas com a futura necessidade de paralelização.
 
 **Critério de conclusão:**
 
-* O grupo consegue descrever o ciclo completo de uma iteração e relacioná-lo com o modelo matemático.
+* O grupo consegue descrever claramente o ciclo completo de uma iteração do k-means.
+* Cada integrante consegue explicar, matematicamente, o que é independente e o que é dependente dentro do método.
+* O grupo consegue explicar por que determinadas etapas precisam ocorrer antes de outras.
 
 ---
 
-# FASE 2 — ANÁLISE DO ALGORITMO
+## B. Análise do algoritmo
 
 ### M1-04 — Determinar a complexidade assintótica
 
@@ -373,18 +134,23 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 
 **Tarefas:**
 
-* Analisar o custo das principais etapas.
-* Considerar os principais fatores que influenciam o crescimento do trabalho.
+* Analisar matematicamente o custo da fase de atribuição.
+* Analisar matematicamente o custo da fase de recálculo dos centroides.
+* Analisar o custo do processo iterativo.
+* Considerar os parâmetros `N`, `K` e `IT`.
 * Derivar a complexidade assintótica do algoritmo.
 * Registrar a justificativa da complexidade.
+* Relacionar a complexidade ao funcionamento matemático do método.
+* Ser capaz de explicar a derivação da complexidade sem depender apenas da estrutura do código.
 
 **Critério de conclusão:**
 
-* Complexidade apresentada e devidamente justificada.
+* Complexidade apresentada em função das principais variáveis de entrada e devidamente justificada.
+* Cada integrante consegue explicar de onde vem a complexidade obtida.
 
 ---
 
-# FASE 3 — BASELINE
+## C. Preparação do baseline
 
 ### M1-05 — Compilar e executar o programa original
 
@@ -396,7 +162,8 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 * Executar o programa.
 * Verificar se o programa produz uma saída válida.
 * Registrar o ambiente utilizado.
-* Confirmar o trecho de execução utilizado como referência de tempo.
+* Confirmar que o tempo exibido pelo programa corresponde ao trecho que será utilizado como baseline.
+* Confirmar que o resultado produzido pelo código sequencial será utilizado como referência de corretude nas etapas posteriores.
 
 **Critério de conclusão:**
 
@@ -412,14 +179,14 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 
 * Definir quantas execuções serão realizadas para cada caso.
 * Definir se a primeira execução será descartada como aquecimento.
-* Definir como o tempo final será obtido.
+* Definir como o tempo final será calculado.
 * Registrar o computador utilizado.
-* Registrar o ambiente relevante.
-* Definir quais condições serão mantidas constantes entre os testes.
+* Registrar sistema operacional e informações relevantes do ambiente.
+* Definir quais parâmetros serão mantidos constantes entre os testes.
 
 **Critério de conclusão:**
 
-* Existe um procedimento de medição definido e documentado.
+* O grupo possui um procedimento de medição definido e documentado.
 
 ---
 
@@ -430,8 +197,10 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 **Tarefas:**
 
 * Escolher pelo menos três tamanhos de entrada.
-* Definir os valores utilizados em cada caso.
-* Verificar se os casos escolhidos produzem tempos úteis para comparação.
+* Definir os valores de `N`.
+* Definir os valores de `K`.
+* Definir os valores de `IT`.
+* Verificar se os tamanhos escolhidos geram tempos de execução úteis para comparação.
 
 **Critério de conclusão:**
 
@@ -445,18 +214,19 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 
 **Tarefas:**
 
-* Executar o programa para cada caso.
-* Realizar as repetições definidas.
+* Executar o programa para cada tamanho de entrada.
+* Realizar as repetições definidas no protocolo.
 * Registrar os tempos obtidos.
+* Calcular a medida escolhida para representar cada caso.
 * Organizar os resultados em uma tabela.
 
 **Critério de conclusão:**
 
-* Existe uma tabela de baseline com pelo menos três tamanhos de entrada e seus respectivos tempos.
+* Existe uma tabela de baseline contendo pelo menos três tamanhos de entrada e seus respectivos tempos.
 
 ---
 
-# FASE 4 — PERFILAMENTO E HOTSPOTS
+## D. Perfilamento e hotspots
 
 ### M1-09 — Realizar o perfilamento
 
@@ -464,14 +234,16 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 
 **Tarefas:**
 
-* Identificar os principais trechos ou funções a serem avaliados.
-* Medir o tempo gasto nos trechos relevantes.
+* Identificar os principais trechos ou funções que devem ser medidos.
+* Medir o tempo gasto em cada trecho relevante.
+* Relacionar os trechos medidos às etapas matemáticas do k-means.
 * Registrar os resultados.
-* Organizar as evidências do perfilamento.
+* Organizar os dados em uma tabela ou outra forma de evidência.
 
 **Critério de conclusão:**
 
-* Existe evidência de onde o programa concentra seu tempo de execução.
+* Existe evidência quantitativa de onde o programa concentra seu tempo de execução.
+* O grupo consegue relacionar os resultados do perfilamento às etapas do algoritmo estudadas matematicamente.
 
 ---
 
@@ -482,18 +254,21 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 **Tarefas:**
 
 * Comparar os tempos dos diferentes trechos.
-* Identificar as partes que dominam o custo computacional.
-* Relacionar os hotspots às fases matemáticas do k-means.
-* Determinar quais partes devem ser prioritárias na paralelização.
-* Justificar a escolha com base nas medições.
+* Identificar quais partes dominam o custo computacional.
+* Relacionar os hotspots com as fases do k-means.
+* Relacionar os hotspots com as operações matemáticas do método.
+* Identificar quais operações independentes podem contribuir para a paralelização.
+* Identificar quais dependências matemáticas podem limitar ou exigir sincronização.
+* Registrar quais partes serão prioritárias na paralelização.
+* Justificar a escolha com base nos resultados do perfilamento e na análise matemática.
 
 **Critério de conclusão:**
 
-* Os principais hotspots estão identificados e justificados.
+* Os principais hotspots estão identificados e acompanhados de justificativa baseada em medições e no funcionamento matemático do algoritmo.
 
 ---
 
-# FASE 5 — LEI DE AMDAHL
+## E. Lei de Amdahl
 
 ### M1-11 — Estimar a fração paralelizável
 
@@ -502,14 +277,16 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 **Tarefas:**
 
 * Separar as partes potencialmente paralelizáveis das partes que permanecem sequenciais.
-* Utilizar os resultados do perfilamento.
-* Considerar também as dependências identificadas durante a análise matemática.
-* Estimar a fração paralelizável.
-* Registrar as premissas utilizadas.
+* Utilizar o conhecimento obtido no perfilamento.
+* Utilizar a análise das independências e dependências matemáticas do k-means.
+* Avaliar quais etapas podem ser distribuídas e quais dependem de resultados anteriores.
+* Estimar a fração paralelizável do programa.
+* Registrar as premissas utilizadas para chegar à estimativa.
 
 **Critério de conclusão:**
 
-* Existe uma estimativa justificada da fração paralelizável.
+* Existe uma estimativa justificada para a fração paralelizável.
+* A estimativa considera tanto o perfilamento quanto as dependências do algoritmo.
 
 ---
 
@@ -523,14 +300,16 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 * Calcular o speedup máximo teórico.
 * Registrar a fórmula utilizada.
 * Explicar o significado do resultado para o projeto.
+* Relacionar o limite teórico às partes sequenciais e dependências identificadas no algoritmo.
 
 **Critério de conclusão:**
 
 * O speedup máximo teórico está calculado e explicado.
+* Cada integrante consegue explicar o significado do limite obtido.
 
 ---
 
-# FASE 6 — PLANO DE PARALELIZAÇÃO
+## F. Plano de paralelização
 
 ### M1-13 — Elaborar o plano de paralelização com OpenMP
 
@@ -538,17 +317,20 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 
 **Tarefas:**
 
-* Identificar quais etapas poderão ser paralelizadas.
-* Relacionar essa escolha às propriedades matemáticas de independência.
-* Identificar dados compartilhados.
+* Identificar quais loops ou etapas poderão ser paralelizados.
+* Utilizar as propriedades matemáticas de independência para justificar onde o paralelismo pode ocorrer.
+* Identificar quais dados serão compartilhados.
 * Identificar possíveis condições de corrida.
-* Avaliar estratégias de sincronização e redução.
+* Identificar quais operações exigem combinação ou redução de resultados.
+* Avaliar se será necessário `critical`, `atomic`, `reduction` ou outra estratégia.
+* Considerar as dependências existentes entre as fases do k-means.
 * Definir o padrão de paralelização pretendido.
-* Justificar a estratégia escolhida.
+* Justificar a escolha feita.
 
 **Critério de conclusão:**
 
-* O plano OpenMP está definido e justificado com base na matemática e na análise do algoritmo.
+* O documento explica como o grupo pretende implementar o OpenMP.
+* A estratégia está justificada pela estrutura matemática e pelas dependências do problema.
 
 ---
 
@@ -558,51 +340,64 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 
 **Tarefas:**
 
-* Definir como os pontos ou tarefas serão distribuídos.
+* Definir como os pontos ou tarefas serão distribuídos entre processos.
+* Relacionar a divisão dos dados às operações matematicamente independentes.
 * Determinar quais dados cada processo deverá possuir.
-* Identificar informações que precisarão ser comunicadas.
-* Identificar momentos de sincronização.
-* Avaliar quais operações coletivas poderão ser necessárias.
-* Relacionar a decomposição às operações matematicamente independentes.
-* Justificar a estratégia escolhida.
+* Identificar quais informações precisarão ser comunicadas.
+* Identificar os momentos de sincronização.
+* Relacionar as necessidades de comunicação às dependências matemáticas do algoritmo.
+* Pensar em quais operações coletivas poderão ser necessárias.
+* Justificar a estratégia de decomposição escolhida.
 
 **Critério de conclusão:**
 
-* O plano MPI está definido e justificado com base na matemática e nas dependências do problema.
+* O documento apresenta uma estratégia coerente de decomposição e comunicação para MPI.
+* A estratégia está relacionada às independências e dependências identificadas no problema matemático.
 
 ---
 
-# FASE 7 — MONTAGEM DO DOCUMENTO DO MARCO 1
+# 4. Montagem do documento
 
-### M1-15 — Montar o documento do Marco 1
+### M1-15 — Montar o documento e a apresentação do Marco 1
 
 **Prioridade:** P1
 
+**Tarefas:**
+
+## A. Documento do Marco 1
+
 **Estrutura sugerida:**
 
-### 1. Identificação
+### 1. Introdução
 
-* integrantes;
-* problema escolhido.
+* identificação do grupo;
+* problema escolhido;
+* objetivo da análise.
 
-### 2. Análise do algoritmo
+### 2. Algoritmo e fundamento matemático
 
-* explicação do algoritmo;
-* etapas principais;
+* explicação do problema resolvido pelo k-means;
+* para que o método serve;
+* situações em que pode ser utilizado;
+* etapas matemáticas principais;
+* descrição do processo de atribuição;
+* descrição do recálculo dos centroides;
+* independências e dependências relevantes;
 * complexidade assintótica.
 
 ### 3. Baseline e perfilamento
 
 * metodologia de medição;
-* configuração utilizada;
+* configuração da máquina;
 * tamanhos de entrada;
 * tabela de tempos;
 * perfilamento;
 * hotspots.
 
-### 4. Lei de Amdahl
+### 4. Análise pela Lei de Amdahl
 
 * fração paralelizável;
+* relação entre independências, dependências e paralelismo;
 * cálculo do speedup máximo;
 * interpretação do resultado.
 
@@ -610,37 +405,67 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 
 * estratégia OpenMP;
 * estratégia MPI;
-* justificativas.
+* justificativas;
+* relação entre a estratégia de paralelização e a matemática do problema.
 
 ### 6. Conclusão
 
-* principais resultados da análise;
-* relação entre a análise realizada e os próximos passos do projeto.
+* resumo dos principais achados;
+* relação entre a compreensão matemática, a análise do algoritmo e a futura implementação;
+* próximos passos para o Marco 2.
+
+## B. Apresentação da matemática
+
+* explicar a matemática do k-means;
+* explicar para que o método serve;
+* explicar onde e quando utilizá-lo;
+* explicar as operações matemáticas passo a passo;
+* explicar o que é independente e o que é dependente;
+* apresentar um exemplo pequeno com números;
+* resolver o exemplo manualmente, mostrando as contas passo a passo;
+* garantir que todos os integrantes consigam explicar a matemática completa do método.
+
+**Não incluir nessa apresentação:**
+
+* código;
+* parâmetros de implementação;
+* variáveis de programação;
+* tipos de dados;
+* gráficos de desempenho;
+* métricas computacionais;
+* estatísticas de execução.
 
 **Critério de conclusão:**
 
-* Documento completo, coerente e dentro do limite estabelecido para o Marco 1.
+* PDF completo, coerente e com no máximo 6 páginas.
+* Apresentação matemática preparada de forma independente do código e das métricas computacionais.
+* Todos os integrantes conseguem explicar a matemática do método e resolver ou explicar o exemplo proposto.
 
 ---
 
-# FASE 8 — REVISÃO FINAL
+# 5. Revisão final
 
-### M1-16 — Conferir os resultados
+### M1-16 — Conferir os resultados e a compreensão do grupo
 
 **Prioridade:** P2
 
 **Tarefas:**
 
 * Conferir todas as medições.
-* Conferir a análise da complexidade.
-* Conferir o cálculo de Amdahl.
-* Conferir as tabelas.
-* Conferir se os valores correspondem aos experimentos realizados.
-* Verificar se não existem contradições entre as diferentes partes.
+* Conferir cálculos de complexidade.
+* Conferir cálculo de Amdahl.
+* Conferir tabelas.
+* Conferir se os valores apresentados correspondem aos experimentos realizados.
+* Verificar se não existem contradições entre as diferentes partes do documento.
+* Conferir se as explicações matemáticas estão corretas e coerentes com o algoritmo.
+* Conferir se as relações de independência e dependência foram identificadas corretamente.
+* Verificar se todos os integrantes conseguem explicar a matemática completa do método.
+* Verificar se todos conseguem explicar a relação entre a matemática e o plano de paralelização.
 
 **Critério de conclusão:**
 
 * Todos os resultados estão conferidos e consistentes.
+* Todos os integrantes demonstram compreensão da matemática, do algoritmo e do planejamento de paralelização.
 
 ---
 
@@ -652,11 +477,15 @@ A ideia é compreender o problema antes de implementá-lo e, somente depois, est
 
 * Conferir o código que será entregue.
 * Conferir se o código compila.
-* Conferir o documento.
-* Conferir a identificação dos integrantes.
+* Conferir se o documento está dentro do limite de páginas.
+* Conferir identificação dos integrantes.
 * Conferir se todos os requisitos do Marco 1 foram atendidos.
+* Conferir se a apresentação matemática não contém elementos que o professor proibiu.
+* Conferir se a apresentação contém um exemplo pequeno resolvido passo a passo.
+* Conferir se todos os integrantes estão preparados para explicar a matemática do método.
 * Organizar os arquivos para a entrega.
 
 **Critério de conclusão:**
 
 * O pacote de entrega está pronto.
+* O documento e a apresentação estão de acordo com as exigências do professor.
