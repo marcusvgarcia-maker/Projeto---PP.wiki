@@ -1,4 +1,4 @@
-# Parte Matemática — K-means (Algoritmo de Lloyd)
+# Parte Matemática — K-means (Algoritmo de Lloyd) 
 
 ## 1. Objetivo do estudo
 
@@ -37,9 +37,7 @@ Neste projeto, cada ponto possui duas coordenadas: `x` e `y`.
 
 Podemos representar um ponto como um vetor de duas dimensões:
 
-\[
-p_i = (x_i, y_i)
-\]
+$p_i = (x_i, y_i)$
 
 onde:
 
@@ -49,15 +47,11 @@ onde:
 
 Como o programa cria `px[i]` e `py[i]`, o ponto `i` é exatamente:
 
-\[
-p_i = (px[i], py[i])
-\]
+$p_i = (px[i], py[i])$
 
 O conjunto de dados possui `N` pontos:
 
-\[
-p_1, p_2, \ldots, p_N
-\]
+$p_1, p_2, \ldots, p_N$
 
 ou, usando índice começando em zero, `p_0, ..., p_(N-1)`.
 
@@ -69,9 +63,7 @@ Um **cluster** é um conjunto de pontos que o algoritmo decidiu colocar no mesmo
 
 Se existem `K` clusters, podemos representá-los por conjuntos:
 
-\[
-C_1, C_2, \ldots, C_K
-\]
+$C_1, C_2, \ldots, C_K$
 
 Cada ponto pertence a um desses grupos após a etapa de atribuição.
 
@@ -96,19 +88,13 @@ O centróide de um conjunto de pontos é, neste contexto, a **média das coorden
 
 Para um cluster `C_j`, o centróide é:
 
-\[
-\mu_j = (\bar{x}_j, \bar{y}_j)
-\]
+$\mu_j = (\bar{x}_j, \bar{y}_j)$
 
 com:
 
-\[
-\bar{x}_j = \frac{1}{|C_j|}\sum_{p_i \in C_j} x_i
-\]
+$\bar{x}_j = \frac{1}{|C_j|}\sum_{p_i \in C_j} x_i$
 
-\[
-\bar{y}_j = \frac{1}{|C_j|}\sum_{p_i \in C_j} y_i
-\]
+$\bar{y}_j = \frac{1}{|C_j|}\sum_{p_i \in C_j} y_i$
 
 Portanto, o centróide fica no ponto médio das coordenadas dos elementos do cluster.
 
@@ -120,9 +106,7 @@ vector<double> cx(K), cy(K);
 
 Assim, o centróide `j` é:
 
-\[
-\mu_j = (cx[j], cy[j])
-\]
+$\mu_j = (cx[j], cy[j])$
 
 ---
 
@@ -132,27 +116,19 @@ O programa usa a **distância Euclidiana ao quadrado**.
 
 Para um ponto
 
-\[
-p_i=(x_i,y_i)
-\]
+$p_i=(x_i,y_i)$
 
 e um centróide
 
-\[
-\mu_j=(c_{xj},c_{yj})
-\]
+$\mu_j=(c_{xj},c_{yj})$
 
 a distância Euclidiana é:
 
-\[
-d(p_i,\mu_j)=\sqrt{(x_i-c_{xj})^2+(y_i-c_{yj})^2}
-\]
+$d(p_i,\mu_j)=\sqrt{(x_i-c_{xj})^2+(y_i-c_{yj})^2}$
 
 Porém, o código calcula:
 
-\[
-d^2(p_i,\mu_j)=(x_i-c_{xj})^2+(y_i-c_{yj})^2
-\]
+$d^2(p_i,\mu_j)=(x_i-c_{xj})^2+(y_i-c_{yj})^2$
 
 sem calcular a raiz quadrada.
 
@@ -167,9 +143,7 @@ double d = dx*dx + dy*dy;
 
 Logo:
 
-\[
- dx = x_i-c_{xj}
-\]
+$dx = x_i-c_{xj}$
 
 \[
  dy = y_i-c_{yj}
