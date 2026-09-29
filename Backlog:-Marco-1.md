@@ -6,32 +6,312 @@
 **Problema:** Agrupamento por k-médias (k-means)
 **Algoritmo:** K-means — algoritmo de Lloyd
 **Marco:** Marco 1
-**Objetivo:** Preparar a análise e o planejamento necessários para a futura paralelização do algoritmo utilizando OpenMP e MPI.
+**Objetivo:** Compreender matematicamente o problema escolhido, analisar o algoritmo sequencial, preparar a futura paralelização com OpenMP e MPI e produzir os materiais exigidos para o projeto.
 
 ---
 
 ## 2. Objetivo do backlog
 
-Organizar todas as tarefas necessárias para concluir o Marco 1, desde a compreensão do código sequencial fornecido pelo professor até a elaboração do plano de paralelização.
+Organizar todas as tarefas necessárias para o desenvolvimento do projeto, começando pela compreensão matemática do k-means e avançando posteriormente para a análise do algoritmo sequencial, experimentação e planejamento da paralelização.
 
-O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código correspondente, contendo:
+A orientação mais recente do professor estabelece que, antes da implementação e da paralelização, o grupo deve dominar a **matemática do método escolhido**.
 
-* identificação do trio e do problema;
-* análise do algoritmo sequencial;
-* complexidade assintótica;
-* perfilamento e identificação dos hotspots;
-* baseline com pelo menos três tamanhos de entrada;
-* metodologia de medição;
-* estimativa da fração paralelizável;
-* speedup máximo previsto pela Lei de Amdahl;
-* plano de paralelização em OpenMP;
-* plano de paralelização em MPI.
+O grupo deverá ser capaz de:
+
+* explicar a matemática completa do k-means;
+* explicar para que o método serve e em quais situações pode ser utilizado;
+* identificar matematicamente o que é independente e o que é dependente;
+* explicar a matemática do método escolhido individualmente;
+* apresentar as contas passo a passo;
+* resolver um exemplo pequeno, com números, manualmente.
+
+A apresentação dessa etapa **não deve conter**:
+
+* código;
+* parâmetros ou variáveis de implementação;
+* tipos de dados;
+* gráficos de desempenho;
+* métricas computacionais;
+* estatísticas de execução.
+
+A ideia é compreender o problema antes de implementá-lo e, somente depois, estudar sua paralelização.
 
 ---
 
 # 3. Backlog de tarefas
 
-## A. Identificação e compreensão do problema
+# FASE 0 — MATEMÁTICA DO K-MEANS
+
+## A. Compreensão matemática do problema
+
+### M0-01 — Identificar o problema que o k-means resolve
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Compreender qual é o objetivo do agrupamento por k-médias.
+* Explicar, em termos matemáticos, o que significa agrupar pontos.
+* Entender o papel dos grupos/clusters.
+* Entender o papel dos centroides.
+* Identificar o que o método procura minimizar ou otimizar.
+
+**Critério de conclusão:**
+
+* Cada integrante consegue explicar, sem utilizar código, qual problema matemático o k-means procura resolver.
+
+---
+
+### M0-02 — Estudar a representação matemática dos pontos
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Entender como um ponto é representado matematicamente.
+* Identificar as coordenadas de um ponto.
+* Entender a relação entre pontos, dimensão e espaço.
+* Trabalhar inicialmente com exemplos pequenos e fáceis de visualizar.
+
+**Critério de conclusão:**
+
+* Cada integrante consegue representar e explicar matematicamente os pontos utilizados em um exemplo.
+
+---
+
+### M0-03 — Estudar a distância utilizada pelo método
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Estudar a fórmula da distância utilizada no k-means.
+* Entender o significado matemático de cada termo.
+* Entender geometricamente a distância.
+* Conseguir realizar manualmente o cálculo da distância entre um ponto e um centróide.
+* Entender por que a distância utilizada permite comparar a proximidade entre pontos e centroides.
+
+**Critério de conclusão:**
+
+* Cada integrante consegue calcular e explicar uma distância manualmente, passo a passo.
+
+---
+
+### M0-04 — Estudar a etapa de atribuição
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Entender matematicamente como um ponto é associado a um cluster.
+* Comparar a distância de um ponto aos diferentes centroides.
+* Entender a escolha do centróide mais próximo.
+* Representar matematicamente essa operação.
+* Identificar quais cálculos podem ser realizados independentemente nessa etapa.
+
+**Critério de conclusão:**
+
+* Cada integrante consegue explicar e realizar manualmente a atribuição de um conjunto pequeno de pontos aos clusters.
+
+---
+
+### M0-05 — Estudar o cálculo dos centroides
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Entender matematicamente o que é o centróide de um cluster.
+* Estudar como calcular o centróide a partir dos pontos pertencentes ao grupo.
+* Calcular manualmente as coordenadas de novos centroides.
+* Entender a relação entre média dos pontos e posição do centróide.
+* Identificar operações que podem ser feitas independentemente durante esse cálculo.
+
+**Critério de conclusão:**
+
+* Cada integrante consegue recalcular manualmente os centroides de um exemplo pequeno.
+
+---
+
+### M0-06 — Estudar a função objetivo do k-means
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Identificar a função objetivo do método.
+* Entender o significado matemático da função.
+* Entender a relação entre distância dos pontos e função objetivo.
+* Compreender o que significa diminuir o valor da função objetivo.
+* Relacionar a função objetivo com as etapas de atribuição e recálculo dos centroides.
+
+**Critério de conclusão:**
+
+* Cada integrante consegue explicar, em linguagem própria, o que a função objetivo representa e qual é sua finalidade.
+
+---
+
+### M0-07 — Estudar o processo iterativo
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Entender por que o k-means é executado em etapas repetidas.
+* Compreender a sequência:
+
+  * atribuição;
+  * recálculo dos centroides;
+  * nova atribuição;
+  * novo recálculo.
+* Entender o que muda de uma iteração para outra.
+* Estudar a ideia de convergência.
+* Entender possíveis condições para interromper o processo.
+
+**Critério de conclusão:**
+
+* Cada integrante consegue explicar por que o método precisa repetir suas etapas e o que significa convergir.
+
+---
+
+## B. Independência e dependência matemática
+
+### M0-08 — Identificar operações independentes
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Analisar quais cálculos podem ser realizados sem depender dos resultados de outros pontos.
+* Analisar a independência dos cálculos de distância.
+* Analisar a independência das atribuições dos pontos dentro de uma etapa.
+* Analisar quais contribuições individuais podem ser calculadas separadamente.
+
+**Critério de conclusão:**
+
+* O grupo consegue apontar, matematicamente, quais operações da etapa de atribuição são independentes.
+
+---
+
+### M0-09 — Identificar operações dependentes
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Identificar dependências entre atribuição e recálculo.
+* Identificar a dependência dos novos centroides em relação às atribuições.
+* Identificar a dependência entre uma iteração e a seguinte.
+* Entender por que determinadas etapas precisam ocorrer antes de outras.
+* Relacionar essas dependências com a futura paralelização, sem ainda implementar nada.
+
+**Critério de conclusão:**
+
+* O grupo consegue explicar claramente quais operações dependem de resultados anteriores e por quê.
+
+---
+
+## C. Exemplo matemático manual
+
+### M0-10 — Escolher um exemplo pequeno
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Escolher poucos pontos.
+* Escolher poucos clusters.
+* Utilizar números simples o suficiente para realizar as contas manualmente.
+* Definir centroides iniciais.
+* Garantir que o exemplo permita demonstrar as etapas do método.
+
+**Critério de conclusão:**
+
+* Existe um exemplo pequeno definido para ser utilizado na apresentação.
+
+---
+
+### M0-11 — Resolver o exemplo manualmente
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Calcular as distâncias.
+* Determinar as atribuições.
+* Recalcular os centroides.
+* Repetir as etapas quando necessário.
+* Registrar todas as contas passo a passo.
+* Identificar durante o exemplo quais operações são independentes e quais são dependentes.
+
+**Critério de conclusão:**
+
+* O grupo consegue resolver o exemplo completo à mão e explicar cada cálculo.
+
+---
+
+## D. Preparação da apresentação matemática
+
+### M0-12 — Preparar a explicação matemática para todos os integrantes
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Garantir que todos os integrantes estudem a matemática completa do k-means.
+* Distribuir possíveis partes da apresentação apenas como organização, e não como divisão exclusiva de conhecimento.
+* Fazer com que cada integrante consiga explicar:
+
+  * objetivo do método;
+  * distância;
+  * atribuição;
+  * cálculo do centróide;
+  * função objetivo;
+  * processo iterativo;
+  * independência;
+  * dependência;
+  * exemplo manual.
+
+**Critério de conclusão:**
+
+* Qualquer integrante consegue explicar a matemática completa do método.
+
+---
+
+### M0-13 — Montar a apresentação da matemática
+
+**Prioridade:** P0
+
+**Tarefas:**
+
+* Escolher entre lousa ou PowerPoint.
+* Organizar as fórmulas em ordem lógica.
+* Preparar as contas passo a passo.
+* Preparar o exemplo numérico.
+* Preparar a explicação de independência e dependência.
+* Verificar se todos os conceitos matemáticos apresentados podem ser compreendidos sem código.
+
+**Não incluir:**
+
+* código;
+* parâmetros de implementação;
+* variáveis de programação;
+* tipos de dados;
+* gráficos de desempenho;
+* speedup;
+* eficiência;
+* métricas computacionais;
+* estatísticas de execução.
+
+**Critério de conclusão:**
+
+* A apresentação consegue explicar o método matematicamente, incluindo um exemplo pequeno resolvido manualmente.
+
+---
+
+# FASE 1 — IDENTIFICAÇÃO E ANÁLISE DO PROJETO
+
+## A. Identificação do grupo e do problema
 
 ### M1-01 — Identificar o grupo e o problema
 
@@ -45,7 +325,7 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 **Critério de conclusão:**
 
-* Integrantes e problema definidos e registrados no documento.
+* Integrantes e problema definidos e registrados.
 
 ---
 
@@ -56,20 +336,18 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 **Tarefas:**
 
 * Ler o código completo.
-* Identificar as entradas `N`, `K` e `IT`.
-* Identificar como os pontos são gerados.
-* Identificar como os centroides iniciais são definidos.
-* Entender a estrutura geral do algoritmo.
-* Entender como o resultado final é calculado.
-* Entender a finalidade do `checksum`.
+* Identificar como a implementação corresponde às etapas matemáticas estudadas.
+* Identificar as entradas e o fluxo geral do programa.
+* Entender como o resultado de referência é produzido.
+* Relacionar a implementação com a matemática já estudada.
 
 **Critério de conclusão:**
 
-* Cada integrante consegue explicar o funcionamento geral do programa sem depender do código linha por linha.
+* Cada integrante consegue relacionar o código sequencial às etapas matemáticas do k-means.
 
 ---
 
-### M1-03 — Identificar as etapas do algoritmo
+### M1-03 — Identificar as etapas do algoritmo na implementação
 
 **Prioridade:** P0
 
@@ -78,16 +356,16 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 * Identificar a fase de atribuição dos pontos aos clusters.
 * Identificar a fase de recálculo dos centroides.
 * Identificar o conjunto de operações repetidas em cada iteração.
-* Identificar os pontos em que existe dependência entre as fases.
-* Representar o fluxo do algoritmo de forma resumida.
+* Identificar os pontos de dependência entre as fases.
+* Relacionar as dependências observadas no código com as dependências matemáticas estudadas na Fase 0.
 
 **Critério de conclusão:**
 
-* O grupo consegue descrever claramente o ciclo completo de uma iteração do k-means.
+* O grupo consegue descrever o ciclo completo de uma iteração e relacioná-lo com o modelo matemático.
 
 ---
 
-## B. Análise do algoritmo
+# FASE 2 — ANÁLISE DO ALGORITMO
 
 ### M1-04 — Determinar a complexidade assintótica
 
@@ -95,19 +373,18 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 **Tarefas:**
 
-* Analisar os loops da fase de atribuição.
-* Analisar os loops da fase de recálculo dos centroides.
-* Considerar os parâmetros `N`, `K` e `IT`.
+* Analisar o custo das principais etapas.
+* Considerar os principais fatores que influenciam o crescimento do trabalho.
 * Derivar a complexidade assintótica do algoritmo.
 * Registrar a justificativa da complexidade.
 
 **Critério de conclusão:**
 
-* Complexidade apresentada em função das principais variáveis de entrada e devidamente justificada.
+* Complexidade apresentada e devidamente justificada.
 
 ---
 
-## C. Preparação do baseline
+# FASE 3 — BASELINE
 
 ### M1-05 — Compilar e executar o programa original
 
@@ -119,7 +396,7 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 * Executar o programa.
 * Verificar se o programa produz uma saída válida.
 * Registrar o ambiente utilizado.
-* Confirmar que o tempo exibido pelo programa corresponde ao trecho que será utilizado como baseline.
+* Confirmar o trecho de execução utilizado como referência de tempo.
 
 **Critério de conclusão:**
 
@@ -135,14 +412,14 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 * Definir quantas execuções serão realizadas para cada caso.
 * Definir se a primeira execução será descartada como aquecimento.
-* Definir como o tempo final será calculado.
+* Definir como o tempo final será obtido.
 * Registrar o computador utilizado.
-* Registrar sistema operacional e informações relevantes do ambiente.
-* Definir quais parâmetros serão mantidos constantes entre os testes.
+* Registrar o ambiente relevante.
+* Definir quais condições serão mantidas constantes entre os testes.
 
 **Critério de conclusão:**
 
-* O grupo possui um procedimento de medição definido e documentado.
+* Existe um procedimento de medição definido e documentado.
 
 ---
 
@@ -153,10 +430,8 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 **Tarefas:**
 
 * Escolher pelo menos três tamanhos de entrada.
-* Definir os valores de `N`.
-* Definir os valores de `K`.
-* Definir os valores de `IT`.
-* Verificar se os tamanhos escolhidos geram tempos de execução úteis para comparação.
+* Definir os valores utilizados em cada caso.
+* Verificar se os casos escolhidos produzem tempos úteis para comparação.
 
 **Critério de conclusão:**
 
@@ -170,19 +445,18 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 **Tarefas:**
 
-* Executar o programa para cada tamanho de entrada.
-* Realizar as repetições definidas no protocolo.
+* Executar o programa para cada caso.
+* Realizar as repetições definidas.
 * Registrar os tempos obtidos.
-* Calcular a medida escolhida para representar cada caso.
 * Organizar os resultados em uma tabela.
 
 **Critério de conclusão:**
 
-* Existe uma tabela de baseline contendo pelo menos três tamanhos de entrada e seus respectivos tempos.
+* Existe uma tabela de baseline com pelo menos três tamanhos de entrada e seus respectivos tempos.
 
 ---
 
-## D. Perfilamento e hotspots
+# FASE 4 — PERFILAMENTO E HOTSPOTS
 
 ### M1-09 — Realizar o perfilamento
 
@@ -190,14 +464,14 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 **Tarefas:**
 
-* Identificar os principais trechos ou funções que devem ser medidos.
-* Medir o tempo gasto em cada trecho relevante.
+* Identificar os principais trechos ou funções a serem avaliados.
+* Medir o tempo gasto nos trechos relevantes.
 * Registrar os resultados.
-* Organizar os dados em uma tabela ou outra forma de evidência.
+* Organizar as evidências do perfilamento.
 
 **Critério de conclusão:**
 
-* Existe evidência quantitativa de onde o programa concentra seu tempo de execução.
+* Existe evidência de onde o programa concentra seu tempo de execução.
 
 ---
 
@@ -208,18 +482,18 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 **Tarefas:**
 
 * Comparar os tempos dos diferentes trechos.
-* Identificar quais partes dominam o custo computacional.
-* Relacionar os hotspots com as fases do k-means.
-* Registrar quais partes serão prioritárias na paralelização.
-* Justificar a escolha com base nos resultados do perfilamento.
+* Identificar as partes que dominam o custo computacional.
+* Relacionar os hotspots às fases matemáticas do k-means.
+* Determinar quais partes devem ser prioritárias na paralelização.
+* Justificar a escolha com base nas medições.
 
 **Critério de conclusão:**
 
-* Os principais hotspots estão identificados e acompanhados de justificativa baseada em medições.
+* Os principais hotspots estão identificados e justificados.
 
 ---
 
-## E. Lei de Amdahl
+# FASE 5 — LEI DE AMDAHL
 
 ### M1-11 — Estimar a fração paralelizável
 
@@ -228,13 +502,14 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 **Tarefas:**
 
 * Separar as partes potencialmente paralelizáveis das partes que permanecem sequenciais.
-* Utilizar o conhecimento obtido no perfilamento.
-* Estimar a fração paralelizável do programa.
-* Registrar as premissas utilizadas para chegar à estimativa.
+* Utilizar os resultados do perfilamento.
+* Considerar também as dependências identificadas durante a análise matemática.
+* Estimar a fração paralelizável.
+* Registrar as premissas utilizadas.
 
 **Critério de conclusão:**
 
-* Existe uma estimativa justificada para a fração paralelizável.
+* Existe uma estimativa justificada da fração paralelizável.
 
 ---
 
@@ -255,7 +530,7 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 ---
 
-## F. Plano de paralelização
+# FASE 6 — PLANO DE PARALELIZAÇÃO
 
 ### M1-13 — Elaborar o plano de paralelização com OpenMP
 
@@ -263,16 +538,17 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 **Tarefas:**
 
-* Identificar quais loops ou etapas poderão ser paralelizados.
-* Definir o padrão de paralelização pretendido.
-* Verificar quais dados serão compartilhados.
+* Identificar quais etapas poderão ser paralelizadas.
+* Relacionar essa escolha às propriedades matemáticas de independência.
+* Identificar dados compartilhados.
 * Identificar possíveis condições de corrida.
-* Avaliar se será necessário `critical`, `atomic`, `reduction` ou outra estratégia.
-* Justificar a escolha feita.
+* Avaliar estratégias de sincronização e redução.
+* Definir o padrão de paralelização pretendido.
+* Justificar a estratégia escolhida.
 
 **Critério de conclusão:**
 
-* O documento explica como o grupo pretende implementar o OpenMP e por que essa estratégia foi escolhida.
+* O plano OpenMP está definido e justificado com base na matemática e na análise do algoritmo.
 
 ---
 
@@ -282,20 +558,21 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 **Tarefas:**
 
-* Definir como os pontos ou tarefas serão distribuídos entre processos.
+* Definir como os pontos ou tarefas serão distribuídos.
 * Determinar quais dados cada processo deverá possuir.
-* Identificar quais informações precisarão ser comunicadas.
-* Identificar os momentos de sincronização.
-* Pensar em quais operações coletivas poderão ser necessárias.
-* Justificar a estratégia de decomposição escolhida.
+* Identificar informações que precisarão ser comunicadas.
+* Identificar momentos de sincronização.
+* Avaliar quais operações coletivas poderão ser necessárias.
+* Relacionar a decomposição às operações matematicamente independentes.
+* Justificar a estratégia escolhida.
 
 **Critério de conclusão:**
 
-* O documento apresenta uma estratégia coerente de decomposição e comunicação para MPI.
+* O plano MPI está definido e justificado com base na matemática e nas dependências do problema.
 
 ---
 
-# 4. Montagem do documento
+# FASE 7 — MONTAGEM DO DOCUMENTO DO MARCO 1
 
 ### M1-15 — Montar o documento do Marco 1
 
@@ -303,28 +580,27 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 **Estrutura sugerida:**
 
-### 1. Introdução
+### 1. Identificação
 
-* identificação do grupo;
-* problema escolhido;
-* objetivo da análise.
+* integrantes;
+* problema escolhido.
 
-### 2. Algoritmo sequencial
+### 2. Análise do algoritmo
 
-* descrição do k-means;
+* explicação do algoritmo;
 * etapas principais;
 * complexidade assintótica.
 
 ### 3. Baseline e perfilamento
 
 * metodologia de medição;
-* configuração da máquina;
+* configuração utilizada;
 * tamanhos de entrada;
 * tabela de tempos;
 * perfilamento;
 * hotspots.
 
-### 4. Análise pela Lei de Amdahl
+### 4. Lei de Amdahl
 
 * fração paralelizável;
 * cálculo do speedup máximo;
@@ -338,16 +614,16 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 ### 6. Conclusão
 
-* resumo dos principais achados;
-* próximos passos para o Marco 2.
+* principais resultados da análise;
+* relação entre a análise realizada e os próximos passos do projeto.
 
 **Critério de conclusão:**
 
-* PDF completo, coerente e com no máximo 6 páginas.
+* Documento completo, coerente e dentro do limite estabelecido para o Marco 1.
 
 ---
 
-# 5. Revisão final
+# FASE 8 — REVISÃO FINAL
 
 ### M1-16 — Conferir os resultados
 
@@ -356,11 +632,11 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 **Tarefas:**
 
 * Conferir todas as medições.
-* Conferir cálculos de complexidade.
-* Conferir cálculo de Amdahl.
-* Conferir tabelas.
-* Conferir se os valores apresentados correspondem aos experimentos realizados.
-* Verificar se não existem contradições entre as diferentes partes do documento.
+* Conferir a análise da complexidade.
+* Conferir o cálculo de Amdahl.
+* Conferir as tabelas.
+* Conferir se os valores correspondem aos experimentos realizados.
+* Verificar se não existem contradições entre as diferentes partes.
 
 **Critério de conclusão:**
 
@@ -376,8 +652,8 @@ O Marco 1 deve resultar em um documento em PDF de até 6 páginas e no código c
 
 * Conferir o código que será entregue.
 * Conferir se o código compila.
-* Conferir se o documento está dentro do limite de páginas.
-* Conferir identificação dos integrantes.
+* Conferir o documento.
+* Conferir a identificação dos integrantes.
 * Conferir se todos os requisitos do Marco 1 foram atendidos.
 * Organizar os arquivos para a entrega.
 
