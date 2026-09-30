@@ -92,9 +92,9 @@ $\mu_j = (\bar{x}_j, \bar{y}_j)$
 
 com:
 
-$\bar{x}_j = \frac{1}{|C_j|}\sum_{p_i \in C_j} x_i$
+$$\bar{x}_j = \frac{1}{|C_j|}\sum_{p_i \in C_j} x_i$$
 
-$\bar{y}_j = \frac{1}{|C_j|}\sum_{p_i \in C_j} y_i$
+$$\bar{y}_j = \frac{1}{|C_j|}\sum_{p_i \in C_j} y_i$$
 
 Portanto, o centróide fica no ponto médio das coordenadas dos elementos do cluster.
 
@@ -143,15 +143,11 @@ double d = dx*dx + dy*dy;
 
 Logo:
 
-$dx = x_i-c_{xj}$
+$$dx = x_i-c_{xj}$$
 
-\[
- dy = y_i-c_{yj}
-\]
+$$dy = y_i-c_{yj}\]$$
 
-\[
- d = dx^2+dy^2
-\]
+$$d = dx^2+dy^2$$
 
 ---
 
@@ -161,9 +157,7 @@ Para cada ponto `p_i`, o algoritmo calcula a distância até cada um dos `K` cen
 
 Matematicamente, o rótulo do ponto pode ser escrito como:
 
-\[
-label(i)=\arg\min_j d^2(p_i,\mu_j)
-\]
+$label(i)=\arg\min_j d^2(p_i,\mu_j)$
 
 Isto significa:
 
@@ -197,29 +191,19 @@ Depois que todos os pontos receberam um rótulo, o algoritmo calcula a média da
 
 Para cada cluster `j`, primeiro calculamos:
 
-\[
-S_{x,j}=\sum_{p_i\in C_j}x_i
-\]
+$S_{x,j}=\sum_{p_i\in C_j}x_i&
 
-\[
-S_{y,j}=\sum_{p_i\in C_j}y_i
-\]
+$S_{y,j}=\sum_{p_i\in C_j}y_i$
 
 E também contamos quantos pontos pertencem ao cluster:
 
-\[
-n_j=|C_j|
-\]
+$n_j=|C_j|$
 
 Depois, fazemos:
 
-\[
-c_{xj}=\frac{S_{x,j}}{n_j}
-\]
+$c_{xj}=\frac{S_{x,j}}{n_j}$
 
-\[
-c_{yj}=\frac{S_{y,j}}{n_j}
-\]
+$c_{yj}=\frac{S_{y,j}}{n_j}$
 
 No código, isso corresponde a:
 
@@ -259,16 +243,12 @@ A função objetivo tradicional do k-means é a **soma dos erros quadráticos de
 
 Ela pode ser escrita como:
 
-\[
-J=\sum_{j=1}^{K}\sum_{p_i\in C_j}\|p_i-\mu_j\|^2
-\]
+$J=\sum_{j=1}^{K}\sum_{p_i\in C_j}\|p_i-\mu_j\|^2$
 
 Para pontos em duas dimensões:
 
-\[
-J=\sum_{j=1}^{K}\sum_{p_i\in C_j}
-\left[(x_i-c_{xj})^2+(y_i-c_{yj})^2\right]
-\]
+$J=\sum_{j=1}^{K}\sum_{p_i\in C_j}
+\left[(x_i-c_{xj})^2+(y_i-c_{yj})^2\right]$
 
 A ideia é simples: somar o quadrado da distância de cada ponto ao centróide de seu cluster.
 
@@ -295,9 +275,7 @@ Isso acontece porque existe uma dependência entre as duas operações:
 
 Por isso, o algoritmo alterna:
 
-\[
-\text{atribuição}\rightarrow\text{recalculo}\rightarrow\text{atribuição}\rightarrow\text{recalculo}\rightarrow\cdots
-\]
+$\text{atribuição}\rightarrow\text{recalculo}\rightarrow\text{atribuição}\rightarrow\text{recalculo}\rightarrow\cdots$
 
 A repetição procura estabilizar as associações e os centróides.
 
@@ -341,25 +319,17 @@ Essa diferença é importante para explicar corretamente o código.
 
 Considere três pontos em um cluster:
 
-\[
-(2,2),\quad(4,4),\quad(6,2)
-\]
+$(2,2),\quad(4,4),\quad(6,2)$
 
 O centróide será:
 
-\[
-\bar{x}=\frac{2+4+6}{3}=4
-\]
+$\bar{x}=\frac{2+4+6}{3}=4$
 
-\[
-\bar{y}=\frac{2+4+2}{3}=\frac{8}{3}
-\]
+$\bar{y}=\frac{2+4+2}{3}=\frac{8}{3}$
 
 Logo:
 
-\[
-\mu=\left(4,\frac{8}{3}\right)
-\]
+$\mu=\left(4,\frac{8}{3}\right)$
 
 Esse exemplo mostra o princípio usado pelo programa: somar as coordenadas e dividir pela quantidade de pontos.
 
@@ -373,25 +343,19 @@ Podemos resumir o k-means de `K` clusters assim:
 
 Escolhem-se `K` centróides iniciais:
 
-\[
-\mu_1,\mu_2,\ldots,\mu_K
-\]
+$\mu_1,\mu_2,\ldots,\mu_K$
 
 ### Passo 2 — Atribuição
 
 Para cada ponto `p_i`:
 
-\[
-label(i)=\arg\min_j\|p_i-\mu_j\|^2
-\]
+$label(i)=\arg\min_j\|p_i-\mu_j\|^2$
 
 ### Passo 3 — Recalculo
 
 Para cada cluster `C_j`:
 
-\[
-\mu_j=\frac{1}{|C_j|}\sum_{p_i\in C_j}p_i
-\]
+$\mu_j=\frac{1}{|C_j|}\sum_{p_i\in C_j}p_i$
 
 ### Passo 4 — Repetição
 
