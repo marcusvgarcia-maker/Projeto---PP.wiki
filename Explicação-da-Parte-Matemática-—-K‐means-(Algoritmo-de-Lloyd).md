@@ -378,7 +378,7 @@ No programa deste projeto, o critério usado é simplesmente um **número fixo d
 | Escolha do centróide mais próximo | `if (d < best)` |
 | Soma das coordenadas de um cluster | `sx[j]`, `sy[j]` |
 | Quantidade de pontos do cluster | `cnt[j]` |
-| Novo centróide | `sx[j]/cnt[j]`, `sy[j]/cnt[j]` |
+| Novo centróide | $$`sx[j]/cnt[j]`$$, $`sy[j]/cnt[j]`$ |
 | Repetição do algoritmo | `for (int it = 0; it < IT; it++)` |
 | Função objetivo SSE | Fundamenta o método, mas não é calculada explicitamente |
 | Convergência | Não é testada; o programa usa `IT` fixo |
